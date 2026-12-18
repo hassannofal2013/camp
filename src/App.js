@@ -33,7 +33,7 @@ export default function RegistrationForm() {
     if (!form.parentName.trim()) err.parentName = 'الاسم مطلوب';
     if (!/^\S+@\S+\.\S+$/.test(form.parentEmail)) err.parentEmail = 'بريد إلكتروني غير صحيح';
     if (!form.parentPhone.trim()) err.parentPhone = 'رقم الهاتف مطلوب';
-    if (!form.childName.trim()) err.childName = 'اسم الطفل مطلوب';
+    if (!form.childName.trim()) err.childName = 'اسم الشاب مطلوب';
     const age = parseInt(form.childAge, 10);
     if (isNaN(age) || age < 7 || age > 10) err.childAge = 'العمر يجب أن يكون بين 7 و 10 سنوات';
     setErrors(err);
@@ -123,8 +123,8 @@ export default function RegistrationForm() {
             <input style={styles.input} value={form.parentPhone} onChange={update('parentPhone')} />
           </Field>
 
-          <h3 style={styles.sectionTitle}>بيانات الطفل</h3>
-          <Field label="اسم الطفل" error={errors.childName}>
+          <h3 style={styles.sectionTitle}>بيانات الشاب</h3>
+          <Field label="اسم الشاب" error={errors.childName}>
             <input style={styles.input} value={form.childName} onChange={update('childName')} />
           </Field>
           <Field label="العمر (7-10 سنوات)" error={errors.childAge}>
@@ -136,7 +136,7 @@ export default function RegistrationForm() {
           {submitError && <p style={styles.errorBanner}>{submitError}</p>}
 
           <button type="submit" disabled={submitting || seatsFull} style={styles.submitButton}>
-            {submitting ? 'جارٍ التسجيل...' : 'تسجيل الطفل'}
+            {submitting ? 'جارٍ التسجيل...' : 'تسجيل الشاب'}
           </button>
         </form>
       </div>
