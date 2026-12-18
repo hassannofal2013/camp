@@ -25,7 +25,7 @@ export default function RegistrationForm() {
     if (!form.parentPhone.trim()) err.parentPhone = 'رقم الهاتف مطلوب';
     if (!form.childName.trim()) err.childName = 'اسم الشاب مطلوب';
     const age = parseInt(form.childAge, 10);
-    if (isNaN(age) || age < 7 || age > 10) err.childAge = 'العمر يجب أن يكون بين 7 و 10 سنوات';
+    if (isNaN(age) || age < 7 || age > 10) err.childAge = 'العمر يجب أن يكون بين 10 و 20 سنوات';
     setErrors(err);
     return Object.keys(err).length === 0;
   };
@@ -92,7 +92,7 @@ export default function RegistrationForm() {
     <div style={styles.page} dir="rtl">
       <div style={styles.card}>
         <h1 style={styles.title}>المخيم الشتوي</h1>
-        <p style={styles.subtitle}>IGB Berlin — للأولاد من 7 إلى 10 سنوات — التسجيل مجاني</p>
+        <p style={styles.subtitle}>IGB Berlin — للشباب من 10 إلى 20 سنة — التسجيل مجاني</p>
 
         <form onSubmit={handleSubmit} style={styles.form}>
           <h3 style={styles.sectionTitle}>بيانات ولي الأمر</h3>
@@ -110,8 +110,8 @@ export default function RegistrationForm() {
           <Field label="اسم الشاب" error={errors.childName}>
             <input style={styles.input} value={form.childName} onChange={update('childName')} />
           </Field>
-          <Field label="العمر (7-10 سنوات)" error={errors.childAge}>
-            <input style={styles.input} type="number" min={7} max={10} value={form.childAge} onChange={update('childAge')} />
+          <Field label="العمر (10-20 سنة)" error={errors.childAge}>
+            <input style={styles.input} type="number" min={10} max={20} value={form.childAge} onChange={update('childAge')} />
           </Field>
           {submitError && <p style={styles.errorBanner}>{submitError}</p>}
 
