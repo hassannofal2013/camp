@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 
 // ⚠️ استبدل هذا بالرابط اللي هتاخده بعد عمل Deploy لـ Code.gs كـ Web App
 const API_URL = 'https://script.google.com/macros/s/AKfycbx4xknh5el3Bj7fjMdIdtKSuKXxUeAnA-n48SwUrnCBq0y1aWMF02kqaWeChVQXeZSw/exec';
@@ -7,8 +7,6 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbx4xknh5el3Bj7fjMdIdtKS
 const CHILD_GENDER = 'ولد';
 
 export default function RegistrationForm() {
-  const [seats, setSeats] = useState(null);
-  const [loadingSeats, setLoadingSeats] = useState(true);
   const [form, setForm] = useState({
     parentName: '', parentEmail: '', parentPhone: '',
     childName: '', childAge: '', childGender: CHILD_GENDER
@@ -17,14 +15,6 @@ export default function RegistrationForm() {
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState(null); // { referenceCode } on success
   const [submitError, setSubmitError] = useState('');
-
-  useEffect(() => {
-    fetch(API_URL)
-      .then(r => r.json())
-      .then(d => { if (d.success) setSeats(d); })
-      .catch(() => {})
-      .finally(() => setLoadingSeats(false));
-  }, []);
 
   const update = (field) => (e) => setForm(f => ({ ...f, [field]: e.target.value }));
 
@@ -65,7 +55,6 @@ export default function RegistrationForm() {
     }
   };
 
-  const seatsFull = !!(seats && seats.boysRemaining <= 0);
 
   // ---------- شاشة النجاح ----------
   if (result) {
@@ -105,12 +94,6 @@ export default function RegistrationForm() {
         <h1 style={styles.title}>المخيم الشتوي</h1>
         <p style={styles.subtitle}>IGB Berlin — للأولاد من 7 إلى 10 سنوات — التسجيل مجاني</p>
 
-        {!loadingSeats && seats && (
-          <div style={styles.seatsRow}>
-            <span style={styles.seatBadge}>👦 المقاعد المتبقية: {seats.boysRemaining} / {seats.maxBoys}</span>
-          </div>
-        )}
-
         <form onSubmit={handleSubmit} style={styles.form}>
           <h3 style={styles.sectionTitle}>بيانات ولي الأمر</h3>
           <Field label="الاسم الكامل" error={errors.parentName}>
@@ -130,12 +113,9 @@ export default function RegistrationForm() {
           <Field label="العمر (7-10 سنوات)" error={errors.childAge}>
             <input style={styles.input} type="number" min={7} max={10} value={form.childAge} onChange={update('childAge')} />
           </Field>
-          {seatsFull && (
-            <p style={styles.errorBanner}>عذرًا، اكتملت جميع المقاعد.</p>
-          )}
           {submitError && <p style={styles.errorBanner}>{submitError}</p>}
 
-          <button type="submit" disabled={submitting || seatsFull} style={styles.submitButton}>
+          <button type="submit" disabled={submitting} style={styles.submitButton}>
             {submitting ? 'جارٍ التسجيل...' : 'تسجيل الشاب'}
           </button>
         </form>
@@ -159,8 +139,6 @@ const styles = {
   card: { maxWidth: 520, margin: '0 auto', background: '#fff', borderRadius: 16, padding: 28, boxShadow: '0 4px 20px rgba(0,0,0,0.08)' },
   title: { fontSize: 24, color: '#1F4B3F', marginBottom: 4, textAlign: 'center' },
   subtitle: { textAlign: 'center', color: '#6b7280', marginBottom: 20, fontSize: 14 },
-  seatsRow: { display: 'flex', gap: 10, justifyContent: 'center', marginBottom: 20, flexWrap: 'wrap' },
-  seatBadge: { background: '#EFF7F2', color: '#1F4B3F', padding: '6px 12px', borderRadius: 20, fontSize: 13, fontWeight: 600 },
   sectionTitle: { fontSize: 15, color: '#1F4B3F', marginTop: 18, marginBottom: 10, borderBottom: '2px solid #EFF7F2', paddingBottom: 6 },
   form: { display: 'flex', flexDirection: 'column' },
   field: { marginBottom: 14, display: 'flex', flexDirection: 'column' },
