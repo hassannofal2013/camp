@@ -62,7 +62,7 @@ export default function RegistrationForm() {
       <div style={styles.page} dir="rtl">
         <div style={styles.card}>
           <div style={styles.successIcon}>✅</div>
-          <h2 style={styles.title}>تم تسجيل طفلك في المخيم الشتوي بنجاح!</h2>
+          <h2 style={styles.title}>تم تسجيل طفلك في مخيم شباب الفجر الشتوي بنجاح!</h2>
 
           {result.referenceCode && (
             <div style={styles.refBox}>
@@ -73,7 +73,7 @@ export default function RegistrationForm() {
 
           <div style={styles.noticeBox}>
             <p style={styles.noticeAr}>
-              التسجيل في المخيم الشتوي <strong>مجاني</strong> ولا يتطلب أي دفع.
+              التسجيل في مخيم شباب الفجر الشتوي <strong>مجاني</strong> ولا يتطلب أي دفع.
               يرجى الاحتفاظ برقم التسجيل، وسنتواصل معكم بالتفاصيل قريبًا إن شاء الله.
             </p>
             <hr style={styles.divider} />
@@ -91,7 +91,7 @@ export default function RegistrationForm() {
   return (
     <div style={styles.page} dir="rtl">
       <div style={styles.card}>
-        <h1 style={styles.title}>المخيم الشتوي</h1>
+        <h1 style={styles.title}>مخيم شباب الفجر الشتوي</h1>
         <p style={styles.subtitle}>IGB Berlin — للشباب من 10 إلى 20 سنة — التسجيل مجاني</p>
 
         <form onSubmit={handleSubmit} style={styles.form}>
