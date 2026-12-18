@@ -25,7 +25,7 @@ export default function RegistrationForm() {
     if (!form.parentPhone.trim()) err.parentPhone = 'رقم الهاتف مطلوب';
     if (!form.childName.trim()) err.childName = 'اسم الشاب مطلوب';
     const age = parseInt(form.childAge, 10);
-    if (isNaN(age) || age < 7 || age > 10) err.childAge = 'العمر يجب أن يكون بين 10 و 20 سنوات';
+    if (isNaN(age) || age < 10 || age > 20) err.childAge = 'العمر يجب أن يكون بين 10 و 20 سنة';
     setErrors(err);
     return Object.keys(err).length === 0;
   };
