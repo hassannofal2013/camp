@@ -3,15 +3,15 @@ import React, { useState, useEffect } from 'react';
 // ⚠️ استبدل هذا بالرابط اللي هتاخده بعد عمل Deploy لـ Code.gs كـ Web App
 const API_URL = 'https://script.google.com/macros/s/AKfycbx4xknh5el3Bj7fjMdIdtKSuKXxUeAnA-n48SwUrnCBq0y1aWMF02kqaWeChVQXeZSw/exec';
 
-const DONATION_URL = 'https://igberlin.de/index.php/spenden/?tw_e=5D0E3&etitel=spendenaktion-zum-kauf-und-bau-der-al-badr-moschee';
-const FEE = 20;
+// التسجيل مخصص للأولاد فقط ومجاني
+const CHILD_GENDER = 'ولد';
 
 export default function RegistrationForm() {
   const [seats, setSeats] = useState(null);
   const [loadingSeats, setLoadingSeats] = useState(true);
   const [form, setForm] = useState({
     parentName: '', parentEmail: '', parentPhone: '',
-    childName: '', childAge: '', childGender: ''
+    childName: '', childAge: '', childGender: CHILD_GENDER
   });
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
@@ -36,7 +36,6 @@ export default function RegistrationForm() {
     if (!form.childName.trim()) err.childName = 'اسم الطفل مطلوب';
     const age = parseInt(form.childAge, 10);
     if (isNaN(age) || age < 7 || age > 10) err.childAge = 'العمر يجب أن يكون بين 7 و 10 سنوات';
-    if (!form.childGender) err.childGender = 'المرجو تحديد الجنس';
     setErrors(err);
     return Object.keys(err).length === 0;
   };
@@ -66,45 +65,34 @@ export default function RegistrationForm() {
     }
   };
 
-  const seatsFull = form.childGender === 'ولد'
-    ? seats && seats.boysRemaining <= 0
-    : form.childGender === 'بنت'
-      ? seats && seats.girlsRemaining <= 0
-      : false;
+  const seatsFull = !!(seats && seats.boysRemaining <= 0);
 
   // ---------- شاشة النجاح ----------
   if (result) {
-    const donationLink = `${DONATION_URL}`;
     return (
       <div style={styles.page} dir="rtl">
         <div style={styles.card}>
           <div style={styles.successIcon}>✅</div>
-          <h2 style={styles.title}>تم تسجيل طفلك بنجاح!</h2>
+          <h2 style={styles.title}>تم تسجيل طفلك في المخيم الشتوي بنجاح!</h2>
 
-          <div style={styles.refBox}>
-            <div style={styles.refLabel}>الرمز المرجعي للدفع</div>
-            <div style={styles.refCode}>{result.referenceCode}</div>
-          </div>
+          {result.referenceCode && (
+            <div style={styles.refBox}>
+              <div style={styles.refLabel}>رقم التسجيل</div>
+              <div style={styles.refCode}>{result.referenceCode}</div>
+            </div>
+          )}
 
           <div style={styles.noticeBox}>
             <p style={styles.noticeAr}>
-              <strong>⏰ تنبيه هام:</strong> يجب دفع رسوم المعسكر البالغة <strong>{FEE} يورو</strong> إلكترونيًا
-              خلال <strong>24 ساعة</strong> من الآن عبر الرابط أدناه، مع كتابة
-              <strong> "{result.referenceCode}" </strong> في خانة سبب التبرع (Verwendungszweck)،
-              وإلا سيُعتبر التسجيل ملغيًا تلقائيًا ويُفسح المكان لطفل آخر.
+              التسجيل في المخيم الشتوي <strong>مجاني</strong> ولا يتطلب أي دفع.
+              يرجى الاحتفاظ برقم التسجيل، وسنتواصل معكم بالتفاصيل قريبًا إن شاء الله.
             </p>
             <hr style={styles.divider} />
             <p style={styles.noticeDe}>
-              <strong>⏰ Wichtiger Hinweis:</strong> Die Teilnahmegebühr von <strong>{FEE} €</strong> muss
-              innerhalb von <strong>24 Stunden</strong> online über den untenstehenden Link bezahlt werden.
-              Bitte geben Sie <strong>"{result.referenceCode}"</strong> als Verwendungszweck an.
-              Andernfalls wird die Anmeldung automatisch storniert und der Platz an ein anderes Kind vergeben.
+              Die Teilnahme am Wintercamp ist <strong>kostenlos</strong>. Bitte bewahren Sie Ihre
+              Anmeldenummer auf – wir melden uns in Kürze mit weiteren Details.
             </p>
           </div>
-
-          <a href={donationLink} target="_blank" rel="noopener noreferrer" style={styles.payButton}>
-            الانتقال إلى صفحة الدفع ← Zur Zahlungsseite
-          </a>
         </div>
       </div>
     );
@@ -114,13 +102,12 @@ export default function RegistrationForm() {
   return (
     <div style={styles.page} dir="rtl">
       <div style={styles.card}>
-        <h1 style={styles.title}>تسجيل معسكر الأطفال الصيفي</h1>
-        <p style={styles.subtitle}>IGB Berlin — للأعمار من 7 إلى 10 سنوات — رسوم {FEE} يورو</p>
+        <h1 style={styles.title}>المخيم الشتوي</h1>
+        <p style={styles.subtitle}>IGB Berlin — للأولاد من 7 إلى 10 سنوات — التسجيل مجاني</p>
 
         {!loadingSeats && seats && (
           <div style={styles.seatsRow}>
-            <span style={styles.seatBadge}>👦 مقاعد الأولاد المتبقية: {seats.boysRemaining} / {seats.maxBoys}</span>
-            <span style={styles.seatBadge}>👧 مقاعد البنات المتبقية: {seats.girlsRemaining} / {seats.maxGirls}</span>
+            <span style={styles.seatBadge}>👦 المقاعد المتبقية: {seats.boysRemaining} / {seats.maxBoys}</span>
           </div>
         )}
 
@@ -143,21 +130,8 @@ export default function RegistrationForm() {
           <Field label="العمر (7-10 سنوات)" error={errors.childAge}>
             <input style={styles.input} type="number" min={7} max={10} value={form.childAge} onChange={update('childAge')} />
           </Field>
-          <Field label="الجنس" error={errors.childGender}>
-            <div style={styles.genderRow}>
-              <label style={styles.radioLabel}>
-                <input type="radio" name="gender" value="ولد" checked={form.childGender === 'ولد'} onChange={update('childGender')} />
-                {' '}👦 ولد
-              </label>
-              <label style={styles.radioLabel}>
-                <input type="radio" name="gender" value="بنت" checked={form.childGender === 'بنت'} onChange={update('childGender')} />
-                {' '}👧 بنت
-              </label>
-            </div>
-          </Field>
-
           {seatsFull && (
-            <p style={styles.errorBanner}>عذرًا، اكتملت المقاعد المخصصة لهذه الفئة.</p>
+            <p style={styles.errorBanner}>عذرًا، اكتملت جميع المقاعد.</p>
           )}
           {submitError && <p style={styles.errorBanner}>{submitError}</p>}
 
@@ -193,8 +167,6 @@ const styles = {
   label: { fontSize: 13, color: '#374151', marginBottom: 5, fontWeight: 600 },
   input: { padding: '10px 12px', borderRadius: 8, border: '1px solid #D1D5DB', fontSize: 14, fontFamily: 'inherit' },
   fieldError: { color: '#DC2626', fontSize: 12, marginTop: 4 },
-  genderRow: { display: 'flex', gap: 20 },
-  radioLabel: { fontSize: 14, display: 'flex', alignItems: 'center', gap: 4, cursor: 'pointer' },
   errorBanner: { background: '#FEF2F2', color: '#B91C1C', padding: '10px 12px', borderRadius: 8, fontSize: 13, marginBottom: 12, textAlign: 'center' },
   submitButton: { marginTop: 8, padding: '13px', borderRadius: 10, border: 'none', background: '#1F4B3F', color: '#fff', fontSize: 15, fontWeight: 700, cursor: 'pointer' },
   successIcon: { fontSize: 42, textAlign: 'center', marginBottom: 8 },
