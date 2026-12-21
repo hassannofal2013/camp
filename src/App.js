@@ -20,12 +20,12 @@ export default function RegistrationForm() {
 
   const validate = () => {
     const err = {};
-    if (!form.parentName.trim()) err.parentName = 'الاسم مطلوب';
-    if (!/^\S+@\S+\.\S+$/.test(form.parentEmail)) err.parentEmail = 'بريد إلكتروني غير صحيح';
-    if (!form.parentPhone.trim()) err.parentPhone = 'رقم الهاتف مطلوب';
-    if (!form.childName.trim()) err.childName = 'اسم الشاب مطلوب';
+    if (!form.parentName.trim()) err.parentName = 'الاسم مطلوب / Name ist erforderlich';
+    if (!/^\S+@\S+\.\S+$/.test(form.parentEmail)) err.parentEmail = 'بريد إلكتروني غير صحيح / Ungültige E-Mail-Adresse';
+    if (!form.parentPhone.trim()) err.parentPhone = 'رقم الهاتف مطلوب / Telefonnummer ist erforderlich';
+    if (!form.childName.trim()) err.childName = 'اسم الشاب مطلوب / Name des Jugendlichen ist erforderlich';
     const age = parseInt(form.childAge, 10);
-    if (isNaN(age) || age < 10 || age > 20) err.childAge = 'العمر يجب أن يكون بين 10 و 20 سنة';
+    if (isNaN(age) || age < 10 || age > 20) err.childAge = 'العمر يجب أن يكون بين 10 و 20 سنة / Das Alter muss zwischen 10 und 20 Jahren liegen';
     setErrors(err);
     return Object.keys(err).length === 0;
   };
@@ -46,10 +46,10 @@ export default function RegistrationForm() {
       if (data.success) {
         setResult(data);
       } else {
-        setSubmitError(data.error || 'حدث خطأ، حاول مرة أخرى.');
+        setSubmitError(data.error || 'حدث خطأ، حاول مرة أخرى. / Ein Fehler ist aufgetreten, bitte erneut versuchen.');
       }
     } catch (err) {
-      setSubmitError('تعذر الاتصال بالخادم. تحقق من اتصالك بالإنترنت وحاول مرة أخرى.');
+      setSubmitError('تعذر الاتصال بالخادم. تحقق من اتصالك بالإنترنت وحاول مرة أخرى. / Keine Verbindung zum Server. Bitte Internetverbindung prüfen und erneut versuchen.');
     } finally {
       setSubmitting(false);
     }
@@ -62,11 +62,12 @@ export default function RegistrationForm() {
       <div style={styles.page} dir="rtl">
         <div style={styles.card}>
           <div style={styles.successIcon}>✅</div>
-          <h2 style={styles.title}>تم تسجيل طفلك في مخيم شباب الفجر الشتوي بنجاح!</h2>
+          <h2 style={styles.title}>تم التسجيل في مخيم شباب الفجر الشتوي بنجاح!</h2>
+          <p style={styles.titleDe}>Die Anmeldung zum Wintercamp der Fajr-Jugend war erfolgreich!</p>
 
           {result.referenceCode && (
             <div style={styles.refBox}>
-              <div style={styles.refLabel}>رقم التسجيل</div>
+              <div style={styles.refLabel}>رقم التسجيل / Anmeldenummer</div>
               <div style={styles.refCode}>{result.referenceCode}</div>
             </div>
           )}
@@ -92,31 +93,33 @@ export default function RegistrationForm() {
     <div style={styles.page} dir="rtl">
       <div style={styles.card}>
         <h1 style={styles.title}>مخيم شباب الفجر الشتوي</h1>
+        <p style={styles.titleDe}>Wintercamp der Fajr-Jugend</p>
         <p style={styles.subtitle}>IGB Berlin — للشباب من 10 إلى 20 سنة — التسجيل مجاني</p>
+        <p style={styles.subtitleDe}>IGB Berlin — für Jugendliche von 10 bis 20 Jahren — Teilnahme kostenlos</p>
 
         <form onSubmit={handleSubmit} style={styles.form}>
-          <h3 style={styles.sectionTitle}>بيانات ولي الأمر</h3>
-          <Field label="الاسم الكامل" error={errors.parentName}>
+          <h3 style={styles.sectionTitle}>بيانات ولي الأمر <span style={styles.de}>/ Angaben der Erziehungsberechtigten</span></h3>
+          <Field label="الاسم الكامل" labelDe="Vollständiger Name" error={errors.parentName}>
             <input style={styles.input} value={form.parentName} onChange={update('parentName')} />
           </Field>
-          <Field label="البريد الإلكتروني" error={errors.parentEmail}>
+          <Field label="البريد الإلكتروني" labelDe="E-Mail" error={errors.parentEmail}>
             <input style={styles.input} type="email" value={form.parentEmail} onChange={update('parentEmail')} />
           </Field>
-          <Field label="رقم الهاتف" error={errors.parentPhone}>
+          <Field label="رقم الهاتف" labelDe="Telefonnummer" error={errors.parentPhone}>
             <input style={styles.input} value={form.parentPhone} onChange={update('parentPhone')} />
           </Field>
 
-          <h3 style={styles.sectionTitle}>بيانات الشاب</h3>
-          <Field label="اسم الشاب" error={errors.childName}>
+          <h3 style={styles.sectionTitle}>بيانات الشاب <span style={styles.de}>/ Angaben des Jugendlichen</span></h3>
+          <Field label="اسم الشاب" labelDe="Name des Jugendlichen" error={errors.childName}>
             <input style={styles.input} value={form.childName} onChange={update('childName')} />
           </Field>
-          <Field label="العمر (10-20 سنة)" error={errors.childAge}>
+          <Field label="العمر (10-20 سنة)" labelDe="Alter (10–20 Jahre)" error={errors.childAge}>
             <input style={styles.input} type="number" min={10} max={20} value={form.childAge} onChange={update('childAge')} />
           </Field>
           {submitError && <p style={styles.errorBanner}>{submitError}</p>}
 
           <button type="submit" disabled={submitting} style={styles.submitButton}>
-            {submitting ? 'جارٍ التسجيل...' : 'تسجيل الشاب'}
+            {submitting ? 'جارٍ التسجيل... / Wird gesendet...' : 'تسجيل الشاب / Jetzt anmelden'}
           </button>
         </form>
       </div>
@@ -124,10 +127,10 @@ export default function RegistrationForm() {
   );
 }
 
-function Field({ label, error, children }) {
+function Field({ label, labelDe, error, children }) {
   return (
     <div style={styles.field}>
-      <label style={styles.label}>{label}</label>
+      <label style={styles.label}>{label}{labelDe && <span style={styles.de}> / {labelDe}</span>}</label>
       {children}
       {error && <span style={styles.fieldError}>{error}</span>}
     </div>
@@ -138,6 +141,9 @@ const styles = {
   page: { minHeight: '100vh', background: '#F7F3EC', padding: '32px 16px', fontFamily: "'Segoe UI', Tahoma, sans-serif" },
   card: { maxWidth: 520, margin: '0 auto', background: '#fff', borderRadius: 16, padding: 28, boxShadow: '0 4px 20px rgba(0,0,0,0.08)' },
   title: { fontSize: 24, color: '#1F4B3F', marginBottom: 4, textAlign: 'center' },
+  titleDe: { textAlign: 'center', color: '#1F4B3F', fontSize: 16, marginTop: 0, marginBottom: 10, direction: 'ltr' },
+  subtitleDe: { textAlign: 'center', color: '#6b7280', marginTop: -14, marginBottom: 20, fontSize: 13, direction: 'ltr' },
+  de: { fontWeight: 400, color: '#6b7280' },
   subtitle: { textAlign: 'center', color: '#6b7280', marginBottom: 20, fontSize: 14 },
   sectionTitle: { fontSize: 15, color: '#1F4B3F', marginTop: 18, marginBottom: 10, borderBottom: '2px solid #EFF7F2', paddingBottom: 6 },
   form: { display: 'flex', flexDirection: 'column' },
